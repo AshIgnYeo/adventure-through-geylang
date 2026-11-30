@@ -458,8 +458,12 @@ Started: 10 October 2026.
     - **Decision needed:** whether to author the two outlines, and whether to walk Lorong 24A next.
 110. **Lorong 26 next, with Geylang Road's south side from Lorong 24A?**
     - **Evidence:** Lorong 24A is walked (see [the Lorong 24A brief](lorong-24a-brief.md)): 78 outlines, its two long terraces house by house. The Lorong 24 extract already holds Lorong 26's west side (its apartment blocks at Nos. 2-8 and 28-30, Guillemard View and the Imperial Residences) and Geylang Road's south side from No. 460 to No. 482; the Geylang Road extract holds the carriageway. The east side of Lorong 26 and Lorongs 27 and 27A north of Geylang Road lie past 103.8845 E, so they need another narrow extract. KartaView's May 2023 drives pass along Geylang Road there (sequence 8344809, frames 2891-2897).
+    - **Status:** done on 30 November 2026, 32 outlines; see [the Lorong 26 brief](lorong-26-brief.md).
+    - **Recommendation:** yes, done as recommended.
+111. **Lorong 28 next, with Geylang Road's south side from Lorong 26?**
+    - **Evidence:** the Lorong 26 extract already holds Lorong 28's west side: a row of eight narrow houses (ways 394943219-394943225 and 1157959770), No. 10, Nos. 28-38 (Melosa among them), La Brisa at No. 50, The Sunflower at No. 510 Geylang Road and a few more. Its east side and Geylang Road beyond No. 510 lie past 103.8856 E. KartaView's May 2023 drives cover the area (sequence 8344969 turns through the service lanes between Lorongs 26 and 28 at frames 1310-1326).
     - **Status:** not started.
-    - **Recommendation:** yes, from a narrow extract for Lorong 26's east side, walking the lane and Geylang Road's south side to it together.
+    - **Recommendation:** yes, from a narrow extract for its east side, as for Lorong 26.
 
 ## Settled
 

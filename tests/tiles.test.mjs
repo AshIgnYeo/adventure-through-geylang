@@ -26,8 +26,11 @@ test('streaming builds every unit exactly as the full build does, in any order a
   const raw = readMap();
   const full = await headlessBuild(raw);
   const expected = new Map([...byUnit(full.parts)].map(([unit, parts]) => [unit, signature(parts)]));
-  // A snake across the map and back to the start, so tiles build nearest first from many places and unload behind.
-  const xs = [-150, 100, 350, 600], zs = [-250, 0, 250, 450], sweep = [[0, 0]];
+  // A snake across the map and back to the start, so tiles build nearest first from many places and unload behind. Its
+  // stops are 250 m apart over the map's tiles, so every tile comes within the 180 m load reach of one of them.
+  const keys = Object.values(committed.units).map(k => k.split(',').map(Number)), T = committed.tileSize;
+  const stops = (lo, hi) => { const out = []; for (let v = lo * T + 50; v < (hi + 1) * T + 125; v += 250) out.push(v); return out; };
+  const xs = stops(Math.min(...keys.map(k => k[0])), Math.max(...keys.map(k => k[0]))), zs = stops(Math.min(...keys.map(k => k[1])), Math.max(...keys.map(k => k[1]))), sweep = [[0, 0]];
   zs.forEach((z, j) => (j % 2 ? [...xs].reverse() : xs).forEach(x => sweep.push([x, z])));
   sweep.push([0, 0]);
   const streamed = await headlessBuild(raw, { index: committed, sweep });
