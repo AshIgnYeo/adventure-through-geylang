@@ -466,8 +466,12 @@ Started: 10 October 2026.
     - **Recommendation:** yes, done as recommended.
 112. **Lorong 30 next?**
     - **Evidence:** the Lorong 28 extract already holds Lorong 30's west side (The Midas at No. 20, Suites 28, Nos. 30-32, Fuji Vista at No. 34 and No. 36), and the north side of Geylang Road across from Lorong 28 holds Masjid Khadijah (No. 583) and the Yinchuan Building, which no walk has taken yet. Lorong 30's east side lies past 103.8866 E.
+    - **Status:** done on 30 November 2026, 20 outlines from the Lorong 28 extract, which held the whole lane; see [the Lorong 30 brief](lorong-30-brief.md).
+    - **Recommendation:** yes, done as recommended.
+113. **Geylang Road's north side from Lorong 25A to Lorong 31, with Masjid Khadijah, next?**
+    - **Evidence:** every walk east of Aljunied Road has taken Geylang Road's south side with its lanes, so the north side from Lorong 25A to Lorong 31 is still empty: Masjid Khadijah (No. 583, way 454274728), the Yinchuan Building, Swee Guan Hokkien Mee and the corners of Lorongs 27, 27A and 29. Three shophouses east of Lorong 30's corner on the south side also wait for a Geylang Road walk, since they stand farther from the road's mapped centreline than its corridor reaches. KartaView's May 2023 drives run along Geylang Road westward (sequence 8344809, frames 2580-2590 and 2891-2899, and sequence 8344889, frames 1850-1858).
     - **Status:** not started.
-    - **Recommendation:** yes, from a narrow extract for its east side. Masjid Khadijah, a heritage mosque on Geylang Road's north side, deserves a walk of its own along that side from Lorong 25A eastward (question 113 when it starts).
+    - **Recommendation:** yes, as the next walk, from a narrow extract of Geylang Road's north side. Masjid Khadijah is a gazetted heritage mosque, so it may deserve a closer model than massing once its frames are seen.
 
 ## Settled
 
