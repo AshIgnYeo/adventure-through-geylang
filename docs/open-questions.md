@@ -462,8 +462,12 @@ Started: 10 October 2026.
     - **Recommendation:** yes, done as recommended.
 111. **Lorong 28 next, with Geylang Road's south side from Lorong 26?**
     - **Evidence:** the Lorong 26 extract already holds Lorong 28's west side: a row of eight narrow houses (ways 394943219-394943225 and 1157959770), No. 10, Nos. 28-38 (Melosa among them), La Brisa at No. 50, The Sunflower at No. 510 Geylang Road and a few more. Its east side and Geylang Road beyond No. 510 lie past 103.8856 E. KartaView's May 2023 drives cover the area (sequence 8344969 turns through the service lanes between Lorongs 26 and 28 at frames 1310-1326).
+    - **Status:** done on 30 November 2026, 28 outlines; see [the Lorong 28 brief](lorong-28-brief.md).
+    - **Recommendation:** yes, done as recommended.
+112. **Lorong 30 next?**
+    - **Evidence:** the Lorong 28 extract already holds Lorong 30's west side (The Midas at No. 20, Suites 28, Nos. 30-32, Fuji Vista at No. 34 and No. 36), and the north side of Geylang Road across from Lorong 28 holds Masjid Khadijah (No. 583) and the Yinchuan Building, which no walk has taken yet. Lorong 30's east side lies past 103.8866 E.
     - **Status:** not started.
-    - **Recommendation:** yes, from a narrow extract for its east side, as for Lorong 26.
+    - **Recommendation:** yes, from a narrow extract for its east side. Masjid Khadijah, a heritage mosque on Geylang Road's north side, deserves a walk of its own along that side from Lorong 25A eastward (question 113 when it starts).
 
 ## Settled
 

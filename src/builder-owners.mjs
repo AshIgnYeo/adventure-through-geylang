@@ -87,6 +87,7 @@ import { lorong25a } from './lorong-25a-layout.mjs';
 import { lorong24 } from './lorong-24-layout.mjs';
 import { lorong24a } from './lorong-24a-layout.mjs';
 import { lorong26 } from './lorong-26-layout.mjs';
+import { lorong28 } from './lorong-28-layout.mjs';
 import { suiYuanJu } from './sui-yuan-ju-layout.mjs';
 import { tbss } from './tbss-layout.mjs';
 import { watDhammasatis } from './wat-dhammasatis-layout.mjs';
@@ -181,6 +182,7 @@ export const builderOwners = [
   { module: 'lorong-24', build: 'buildLorong24', ids: of(lorong24) },
   { module: 'lorong-24a', build: 'buildLorong24a', ids: of(lorong24a) },
   { module: 'lorong-26', build: 'buildLorong26', ids: of(lorong26) },
+  { module: 'lorong-28', build: 'buildLorong28', ids: of(lorong28) },
 ];
 
 /** Building id to the first entry that claims it, and every id claimed by more than one module. */
