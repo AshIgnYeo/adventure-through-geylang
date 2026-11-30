@@ -1,7 +1,24 @@
 import fs from 'node:fs';
 const xml = fs.readFileSync(new URL('../public/osm-source.osm', import.meta.url), 'utf8');
 const attrs = text => Object.fromEntries([...text.matchAll(/([\w:]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
+// The dated extensions (open question 81, with 52 and 62; and question 104): downloads reaching beyond the retained
+// extract, read in order. Wherever an earlier file holds an element, its version is kept, so the retained extract always
+// wins; a way found only in an extension is taken in by id, never by name or by the rectangle.
+//   osm-extension.osm       103.8758-103.8822 E, 1.3095-1.3155 N, retrieved 22 November 2026
+//   osm-extension-east.osm  103.8822-103.8832 E, 1.3095-1.3135 N, retrieved 28 November 2026 (Lorong 22's east side)
+//   osm-extension-lorong-25.osm  103.8822-103.8834 E, 1.3131-1.3158 N, retrieved 28 November 2026 (Lorong 25)
+//   osm-extension-lorong-24.osm  103.8826-103.8845 E, 1.3100-1.3133 N, retrieved 28 November 2026 (Lorong 24)
+//   osm-extension-geylang-east.osm  103.8834-103.8850 E, 1.3131-1.3140 N, retrieved 30 November 2026 (Geylang Road to Lorong 26)
+//   osm-extension-lorong-26.osm  103.8845-103.8856 E, 1.3100-1.3134 N, retrieved 30 November 2026 (Lorong 26)
+//   osm-extension-lorong-28.osm  103.8854-103.8866 E, 1.3105-1.3140 N, retrieved 30 November 2026 (Lorong 28)
+const extensionFiles = ['osm-extension.osm', 'osm-extension-east.osm', 'osm-extension-lorong-25.osm', 'osm-extension-lorong-24.osm', 'osm-extension-geylang-east.osm', 'osm-extension-lorong-26.osm', 'osm-extension-lorong-28.osm'].map(f => fs.readFileSync(new URL('../public/' + f, import.meta.url), 'utf8'));
 const nodes = new Map([...xml.matchAll(/<node\b[^>]*>/g)].map(([s]) => { const a=attrs(s); return [a.id, [+a.lon, +a.lat]]; }));
+for (const extensionXml of extensionFiles) for (const [s] of extensionXml.matchAll(/<node\b[^>]*>/g)) { const a=attrs(s); if (!nodes.has(a.id)) nodes.set(a.id, [+a.lon, +a.lat]); }
+const wayId = text => attrs(text.slice(0, text.indexOf('>'))).id;
+const retainedWays = [...xml.matchAll(/<way\b[^>]*>[\s\S]*?<\/way>/g)].map(([text]) => ({ text, extension: false }));
+const seenIds = new Set(retainedWays.map(w => wayId(w.text)));
+const extensionWays = extensionFiles.flatMap(extensionXml => [...extensionXml.matchAll(/<way\b[^>]*>[\s\S]*?<\/way>/g)].map(([text]) => ({ text, extension: true })))
+  .filter(w => { const id = wayId(w.text); if (seenIds.has(id)) return false; seenIds.add(id); return true; });
 // Lorong 15 was added on 10 October 2026 (open question 10), and Lorongs 9, 10 and 12 the same day (open question 24).
 const names = ['Lorong 9 Geylang', 'Lorong 10 Geylang', 'Lorong 11 Geylang', 'Lorong 12 Geylang', 'Lorong 13 Geylang', 'Lorong 15 Geylang', 'Geylang Road', 'Sims Avenue'];
 // Widened on 10 October 2026 (open question 26) to contain the five boundary blocks west, east and south.
@@ -98,17 +115,272 @@ const lorong18 = {
   geylangRoad: ['660071186', '666816964'],
   westerhout: ['23513327', '644902167'],
 };
+// The north side of Sims Avenue from No. 135 to No. 205 (open question 83, 14 November 2026), taken as Lorong 21 was: its
+// 29 buildings by id, west of Lorong 17 (Nos. 135-145), between Lorong 17 and Lorong 19 (Nos. 147-159), between Lorong
+// 19 and Lorong 21 (Nos. 165-177) and between Lorong 21 and Lorong 21A (Nos. 183-205). The mouths of the four lanes
+// north of the avenue are kept as road; the lanes themselves and the Buddhist Congress Center at Lorong 23 wait.
+const simsNorth = {
+  buildings: [
+    '439168677', '439168816', '439168799', '439168674', '439168825', '439168849',
+    '475918110', '475918111', '682928772', '682928771', '682928770', '682928769', '682928768',
+    '682928722', '682937224', '454254365', '454254366',
+    '454254353', '454254354', '454254355', '454254356', '454254357', '454254358', '454254359', '454254360', '454254361',
+    '454254362', '454254363', '454254364',
+    // No. 105, Chancerlodge Complex, set back behind Nos. 107-133 (open question 90).
+    '439168666',
+    // The Lorong 23 corner, east of Lorong 21A (open question 91).
+    '541941379',
+  ],
+  // Sims Avenue on east of Lorong 21A, past the Lorong 23 corner (open question 91).
+  avenueEast: ['475337630'],
+  // Lorong 17, Lorong 19, Lorong 21 and Lorong 21A, each from the Sims Avenue centreline north to its first node.
+  mouths: ['708456471', '666807374', '666807857', '666579841'],
+};
+// Geylang Road's south side from No. 352 to No. 364 (open question 86, 14 November 2026): the seven houses east of Lorong
+// 18's east corner, held for Lorong 20 under question 71, taken by id with Geylang Road's two ways past them. No. 364 is
+// Lorong 20's west corner; Lorong 20 itself lies outside the extract (open question 81).
+const geylang352 = {
+  buildings: ['764372558', '764372556', '764372557', '764372554', '764372555', '764372553', '764372552'],
+  // Geylang Road runs west: from Lorong 20's junction to Lorong 18's.
+  geylangRoad: ['632265797', '660071185'],
+};
+// Lorong 17 north of Sims Avenue (open question 87, 14 November 2026): its four set-back industrial plots and the lane's
+// ways, from the mouth already taken with the avenue's north side to past the extract's north edge.
+const lorong17North = {
+  buildings: ['439168851', '439168795', '454254369', '454254368'],
+  // The lane's ways run south, from beyond the extract's north edge to the avenue; 708456472 is the southbound twin of 708456470.
+  lane: ['475948499', '632832138', '708456470', '708456472'],
+};
+// Lorongs 19 and 21 north of Sims Avenue, with the road joining them (open question 88, 14 November 2026): eleven
+// buildings and the lanes' ways by id. The road between them is named Lorong 19 Geylang in the source.
+const lorong1921North = {
+  buildings: ['682937276', '541941370', '541941369', '452646019', '682937270', '682937272', '682937274', '454254367', '541941368', '454254350', '454254352'],
+  // Lorong 19 north to south, the joining road west to east, and Lorong 21 south to north.
+  lorong19: ['23513617', '666806810', '666806808', '1138183052', '643388132', '666807375'],
+  joining: ['23514474'],
+  lorong21: ['23513610', '666807856', '666807858', '632842877', '666807859'],
+};
+// Lorong 21A north of Sims Avenue (open question 89, 14 November 2026): its five plots and its ways beyond the mouth, which
+// came in with the avenue's north side.
+const lorong21aNorth = {
+  buildings: ['541941378', '541941377', '454254347', '682937220', '454254349'],
+  lane: ['465490349', '666579842', '666579843'],
+};
+// Lorongs 6, 8, 10 and 12 south of the study rectangle, with the service road between Lorongs 4 and 6 (open question 92,
+// 14 November 2026): twenty plots and the lanes' ways by id. Lorongs 6 and 8 were never in the road set, so they are taken in
+// whole; the service road's ways have no name in the source and are taken in as "Service road".
+const southWest = {
+  buildings: [
+    '454274481', '454254191', '1223129486', '454254199', '454254198', '1236158086',
+    '454274470', '454274479', '454274473', '454274475', '454274477', '454274466', '1223401724', '454438336', '121873782',
+    '454438333', '454438325', '454438324', '454438322', '454438317',
+    // The service road's south end, from the dated extension (22 November 2026).
+    '454254197', '454254195', '454254192',
+  ],
+  lorong6: ['666008222', '666007653', '666007652', '666007655', '666007651', '23513334'],
+  lorong8: ['666008581', '23513331', '666008556'],
+  lorong12: ['666011233', '666010666'],
+  service: ['782605023', '111737898', '927016604'],
+};
+// Lorong Bachok between Lorongs 19 and 21 (open question 93, 14 November 2026): the twelve outlines of its north row and
+// the lane's two middle ways, joining the mouths taken with Lorongs 19 and 21. The two blocks south of it (ways 454254245
+// and 454254242) stand 35-75 m back behind a car park and wait for a walk that can photograph them.
+const bachok = {
+  buildings: [
+    '454254315', '454254316', '454254318', '454254320', '454254321', '454254322', '454254323', '454254324', '454254325', '454254326',
+    '454254327', '454254328',
+  ],
+  lane: ['666807846', '762269508'],
+};
+// Lorong 7 at the extract's west edge (open question 94, 14 November 2026): the plots on both sides not yet in the map,
+// the lane's three ways, and Sims Avenue's way west of the study rectangle, which the two plots north of it face.
+const lorong7 = {
+  buildings: ['453797931', '453797933', '1223603462', '1223603463', '439168657'],
+  lane: ['666812086', '634186084', '666812085'],
+  sims: ['633797716'],
+};
+// Lorong 20 from Geylang Road to Guillemard Road (open question 81, 22 November 2026), from the dated extension: the
+// outlines on both sides that face the lane, with the Geylang Road corner east of it and the last houses before
+// Guillemard Road; the lane's thirteen ways, and the pieces of Geylang Road, Guillemard Road and Westerhout Road at its
+// ends. The Westerhout Road row west of the lane waits for its own pass (question 72), and the block's Lorong 22 side for
+// Lorong 22.
+const lorong20 = {
+  west: ['121873024', '454274591', '454274594', '454274588', '764372538', '764372525', '454274547', '764372526', '764372524', '764372523', '764372522', '764372521'],
+  east: ['454438313', '763764650', '454274568', '454274563', '454274565', '454274559', '454274557', '454274586', '454274554', '454274551', '454274550'],
+  north: ['666036614', '666036613', '666564288', '666035384', '666564289', '666035381', '666035382', '666035383'],
+  south: ['666020495', '666020494', '666020493', '666020492', '23513323'],
+  ends: ['660071500', '476106531', '787017477', '666020389'],
+};
+// Westerhout Road from Lorong 16 to Lorong 20 (open question 72, 22 November 2026): the row on its south side between
+// Lorongs 16 and 18 and the houses either side of it between Lorongs 18 and 20, with its two ways not yet in the map.
+// Lorong 18's stub south of the road waits.
+const westerhout = {
+  buildings: ['121873029', '764372536', '764372535', '764372533', '764372534', '764372531', '764372532', '764372527', '454274544', '454438307', '764372539'],
+  ways: ['644902168', '784675505', '666020390'],
+  // Lorong 18's stub south of the road to Guillemard Road, and the two plots on its west side.
+  stub: ['632503609', '632503610'],
+  stubWest: ['454274629', '454274623'],
+};
+// Lorongs 14 and 16 south to Guillemard Road (open questions 52 and 62, 22 November 2026), from the dated extension:
+// Lorong 14's east side from No. 43 to No. 73, Lorong 16's three plots south of the old edge, both lanes' southern ways
+// and Guillemard Road's north carriageway between them.
+const south1416 = {
+  lorong14East: ['763764653', '763764651', '763764652', '763764656', '763764657', '763764658', '763764659', '763764660', '763764661', '763764662'],
+  lorong16: ['763764655', '763764663', '454274626'],
+  lorong14Ways: ['666036810', '666036811', '666036809', '666036812', '476106530', '666036808'],
+  lorong16Ways: ['666011794', '666011793', '666011792'],
+  guillemard: ['397624469', '474665416'],
+};
+// Lorong 12 south to Guillemard Road (open question 96, 22 November 2026), from the dated extension: the east side's
+// plots facing the lane south of No. 21, the lane's twelve southern ways and Guillemard Road's way from Lorong 12 to
+// Lorong 14. The yards behind the east side and the Guillemard Road houses west of the lane's mouth wait.
+const lorong12South = {
+  buildings: ['454438316', '764372594', '764372593', '764372592', '764372591', '764372589', '764372588', '764372587'],
+  ways: ['632263346', '666011231', '666011232', '666011238', '666011237', '666011240', '666011239', '666011242', '666011241', '666011236', '666011235', '666011234'],
+  guillemard: ['632462706'],
+  // Nos. 45-51 Guillemard Road, the row at the lane's west corner, and the road's way west of the lane.
+  corner: ['764372581', '764372582', '764372583', '764372584'],
+  guillemardWest: ['23513315'],
+};
+// Lorong 23 from Geylang Road to Sims Avenue (open question 97, 22 November 2026), from the dated extension: the plots
+// facing the lane on both sides, the lane's six ways and Geylang Road's ways from Lorong 20 to Lorong 23.
+const lorong23 = {
+  east: ['454254159', '454254157', '454254151', '454254152', '454254145', '454254146', '454254147', '454254148', '454254149', '454254150', '454254139', '454254141'],
+  west: ['454254163', '454254143', '454254140'],
+  geylangSouth: ['454438312', '454438311'],
+  // The long shed east of the Singapore Badminton Hall, whose east end and south face are seen from the lane (question 95).
+  shed: ['454254161'],
+  north: ['454254343', '454254342', '454254348'],
+  lane: ['666018279', '666018280', '666018281', '666018282', '666018283', '666018284', '666018285', '666018286', '666018287', '666018288', '666018289', '666808817', '666808818', '643388517', '646646035'],
+  geylangRoad: ['666036825', '666036826', '660071499'],
+};
+// Lorong 22's west side (open question 98, 22 November 2026), from the dated extension: the plots set back along the
+// lane between Guillemard Road and Geylang Road, and the lane's four ways along the extension's east edge.
+const lorong22 = {
+  west: ['474904365', '454438305', '454438306', '454274583', '454274580', '454274578', '454274575', '454438308', '454438309', '454438310'],
+  lane: ['23513304', '476106533', '654854651', '632507412'],
+};
+// Guillemard Road between Lorongs 16 and 20 (open question 100, 22 November 2026), from the dated extension: Nos. 175-181
+// on the north side, Nos. 84-94 on the south side, and both carriageways between the two lanes.
+const guillemard = {
+  north: ['454274537', '764372530', '764372529', '764372528'],
+  south: ['1257881438', '1257881439', '1257881440', '1257881443', '1257881442', '1257881441'],
+  eastbound: ['632463701', '474677983'],
+  westbound: ['474665413', '633039477', '474665414'],
+};
+// Lorongs 4, 6 and 8 south to Guillemard Road (open question 101, 28 November 2026), from the dated extension: Lorong 4's
+// east side (its west side lies outside both extracts), both sides of Lorongs 6 and 8 south of question 92's stretch, the
+// lanes' ways, and the service road from Lorong 4 to Lorong 6. Each lane's ways are listed south to north.
+const southLanes = {
+  lorong4East: ['454254196', '454254194', '454254190', '454274447', '454274444', '454274442'],
+  lorong6West: ['454254193', '454254189', '454254188', '454254187', '454254186', '454254185'],
+  lorong6East: ['454274464', '454274450', '454274453', '454254180'],
+  lorong8West: ['454274469', '541941374', '454274461', '454274459', '454274457', '454274454', '454254176', '454254177', '454254178', '454254179'],
+  lorong8East: ['454438341', '454438342', '454438343', '121873724', '454438346', '454438345'],
+  lorong4: ['666007012', '644415666', '666007197', '666007196', '666007431', '666007426', '666007429', '632831383'],
+  lorong6: ['666005317', '666005316', '666005314', '666007654', '666008221'],
+  lorong8: ['666008792', '666008790', '666008791'],
+  service: ['391004830', '546908817'],
+};
+// Aljunied Road between Geylang Road and the Lorong 23 coffee shop (open question 102, 28 November 2026), from the dated
+// extension: the shophouses on its west side behind Lorong 23's east side, the blocks on its east side, and both
+// carriageways.
+const aljunied = {
+  west: ['454254142', '454438286', '454438285', '454438284', '454254153', '454254154', '454254155', '454254156', '454254158'],
+  east: ['454274707', '454274704', '454274694'],
+  northbound: ['33297701', '479300516'],
+  southbound: ['74666359', '474872960'],
+};
+// Lorong 22's east side (open question 104, 28 November 2026), from the east extension: the plots facing the lane from
+// the Geylang Road corner to the Guillemard Road corner, and the lane's southbound carriageway.
+const lorong22East = {
+  east: ['395804076', '395804073', '395805493', '395805492', '395805496', '395805499', '395805498', '395805495', '395805500', '820421309', '395805490', '820421310', '820421311', '820421312', '395805494', '474914006', '820421313'],
+  lane: ['46340464', '633014335', '474874910', '538747196'],
+};
+// Lorong 25 from Geylang Road to Sims Avenue (open question 105, 28 November 2026), from its own narrow extract: the
+// plots facing the lane on both sides and the Geylang Road row between Aljunied Road and the lane, with the lane's ways
+// drawn northward from Geylang Road and the stretches of Geylang Road and Sims Avenue that join it to Aljunied Road.
+const lorong25 = {
+  west: ['454254125', '454254123', '454254129', '454254128', '454254127', '454254126', '454274700', '454274699', '454274697', '454274695'],
+  east: ['454254122', '454254130', '1225192332', '1225192334', '1225192333', '1225192331', '1225192330', '1225192329', '1225192327', '1225192328', '1225192326', '1225192325', '1225192324', '454254133', '454254136', '475904848'],
+  lane: ['632827532', '666038424', '666038423', '666038422', '666038421', '666038416', '666038420', '666038419', '666038415', '23513305', '666038418', '666038414', '666038417'],
+  geylangRoad: ['475134296', '632266059', '475134298', '74750872'],
+  sims: ['74666360', '762304517', '762304518'],
+};
+// Lorong 25A from Sims Avenue to Geylang Road (open question 107, 28 November 2026), from the Lorong 25 extract: the
+// plots facing the lane on both sides, with the lane's ways drawn southward from Sims Avenue.
+const lorong25a = {
+  west: ['454254134', '454254137', '454254138', '454438289', '454254132', '454254131'],
+  east: ['454274514', '454254120', '454254121', '454274536', '454438304'],
+  lane: ['23513307', '666040302', '666040301', '666040300', '666040299', '666040298', '666040297', '666040296', '666040295', '666040294', '632828644', '666040293', '666040292', '666040291', '666040290'],
+};
+// Lorong 24 from Geylang Road to Guillemard Road, with Jalan Suka and Jalan Molek (28 November 2026), from its own narrow
+// extract. The side streets' houses were already held by the east extension, which never took them in. The lane's ways
+// are drawn southward from Geylang Road, with the two carriageways of Guillemard Road at its south end.
+const lorong24 = {
+  west: ['395805491', '394866855', '394866860', '394866865', '394866868', '394866857'],
+  sukaNorth: ['820421343', '820421344', '820421345', '820421346', '820421347', '820421348', '820421349', '820421350', '820421351', '394866856'],
+  sukaSouth: ['820421334', '820421335', '820421336', '820421337', '820421338', '820421339', '820421340', '820421341', '820421342', '394866874'],
+  molek: ['820421327', '820421328', '820421329', '820421330', '820421331', '820421332', '820421333', '394866863'],
+  east: ['395026245', '394866873', '394866866', '394858958'],
+  lane: ['666561162', '666561161', '666561159', '666561160', '666561158', '23513310', '666561156', '666561157', '632829881', '632829880'],
+  suka: ['23513312'], molekWay: ['23513313'],
+  guillemard: ['474494406', '474494407', '474663080', '474662863'],
+};
+// Lorong 24A from Geylang Road to Guillemard Road (28 November 2026), from the Lorong 24 extract: its two long terraces,
+// the Geylang Road row back to Lorong 24 and the Guillemard Road corners, with the lane's ways drawn northward from
+// Guillemard Road and the pieces of Guillemard Road east of Lorong 24.
+const lorong24a = {
+  west: ['394850582', '394850571', '394850573', '394850575', '394850576', '394850583', '394850585', '394850586', '394850572', '394850581', '394850579', '394850577', '394850584', '394850580', '394850574', '820421352', '394850578',
+    '394865120', '394865117', '394865122', '394865108', '394865109', '394865111', '394865119', '394865110', '394865116', '394865114', '394865118', '394865113', '394865115', '394865121', '394865112'],
+  east: ['394832293', '394832281', '394832296', '394832285', '394832290', '394832301', '394832283', '394832295', '394832298', '394832284', '394832288', '394832300', '394832282', '394832294', '394832297', '394832286', '394832291',
+    '394862771', '394862774', '394862776', '394862778', '394862780', '394862782', '394862784', '394862786', '394862788', '394862790', '394862792', '394866036', '394866035'],
+  geylangRoad: ['395026239', '395026246', '395026248', '395026254', '395026257', '395026241', '395026258', '395026261', '395026240'],
+  guillemard: ['394855074', '394855076', '394855072', '394852572', '394852571', '394852569', '394852574'],
+  lane: ['538747197', '23513314', '649059110', '632084625', '666559823', '666559830', '666559827'],
+  guillemardWays: ['632829883', '476106535', '474494408', '639996743'],
+  // Geylang Road's westbound ways from Lorong 26 back to Lorong 25A, from the Geylang Road extract.
+  geylangWays: ['666582864', '666582863', '660072247'],
+};
+// Lorong 26 from Guillemard Road to Geylang Road (30 November 2026): its west side and Geylang Road's south side from
+// Lorong 24A, held by the Lorong 24 extract, and its east side from its own narrow extract. The lane's ways are drawn
+// northward from Guillemard Road, with Guillemard Road's two carriageways on east of it.
+const lorong26 = {
+  west: ['395026247', '394867803', '394832287', '394867805', '394867807', '393447555', '390832524', '390829569', '390829568', '390829567'],
+  east: ['394942324', '391004833', '394832292', '394832289', '390554814', '390823949', '390823952', '390823951'],
+  geylangRoad: ['395026267', '395026243', '395026266', '395026263', '395026259', '395026256', '395026244', '395026253', '395026255', '395026265', '395026252', '395026250', '395026262', '395026260'],
+  lane: ['666568176', '23513320', '666568184', '666568183', '666568182', '666568181', '666568180', '666568179', '666568185', '745651682', '666568177'],
+  guillemardWays: ['474494623', '539776581'],
+};
+// Lorong 28 from Geylang Road to Guillemard Road (30 November 2026): its west side from the Lorong 26 extract and its
+// east side from its own narrow extract. The lane is one-way southward, so its ways are drawn from Geylang Road, with
+// Geylang Road on from Lorong 26 past Lorong 28 and Guillemard Road's two carriageways at its south end.
+const lorong28 = {
+  west: ['394943218', '763161974', '394943219', '394943220', '394943221', '1157959770', '394943222', '394943223', '394943224', '394943225', '394942327', '394942326', '394942323', '394942329', '1224772279', '985371996', '1224749022', '1224749021'],
+  east: ['394942320', '394942321', '394942325', '394946102', '394946103', '394946106', '394946099', '394946108', '1224772284', '394938192'],
+  lane: ['636811493', '666594703', '666594699', '745651683', '666594702', '666594700', '666594701', '666593953', '666594194', '666593950', '666593951', '639990456', '666593952', '23513318'],
+  geylangWays: ['666581371', '660072243', '633326086'],
+  guillemardWays: ['474495069', '474677980', '474662867', '474662865'],
+};
+// Lorong 30 from Guillemard Road to Geylang Road (30 November 2026), from the Lorong 28 extract, which holds the whole
+// lane. Its ways are drawn northward from Guillemard Road.
+const lorong30 = {
+  west: ['394946104', '394946100', '394946105', '394946101', '394942330', '394942328'],
+  east: ['679016717', '395019666', '395019658', '395019651', '395019665', '395019670', '395019653', '395019660', '395019655', '763161973', '395019668', '395019669', '395019649', '395021661'],
+  lane: ['23513319', '745405198', '666592622', '666592621', '666592620', '632264762', '666592623'],
+};
 const wayCoordinates = new Map();
 const roads=[], buildings=[], paths=[], contextRoads=[];
-for (const [text] of xml.matchAll(/<way\b[^>]*>[\s\S]*?<\/way>/g)) {
+for (const { text, extension } of [...retainedWays, ...extensionWays]) {
   const id=attrs(text.slice(0,text.indexOf('>'))).id;
   const tags=Object.fromEntries([...text.matchAll(/<tag k="([^"]+)" v="([^"]*)"/g)].map(m=>[m[1],m[2].replaceAll('&amp;','&')]));
   const coordinates=[...text.matchAll(/<nd ref="(\d+)"/g)].map(m=>nodes.get(m[1]));
   if (coordinates.some(c=>!c)) continue;
   wayCoordinates.set(id, coordinates);
-  const extra = [...lorong17.buildings, ...lorong17.lane, ...lorong17.links, ...Object.values(lorong19).flat(), ...Object.values(lorong21).flat(), ...Object.values(lorong14).flat(), ...Object.values(lorong16).flat(), ...Object.values(lorong18).flat()].includes(id);
+  const extra = [...lorong17.buildings, ...lorong17.lane, ...lorong17.links, ...Object.values(lorong19).flat(), ...Object.values(lorong21).flat(), ...Object.values(lorong14).flat(), ...Object.values(lorong16).flat(), ...Object.values(lorong18).flat(), ...Object.values(simsNorth).flat(), ...Object.values(geylang352).flat(), ...Object.values(lorong17North).flat(), ...Object.values(lorong1921North).flat(), ...Object.values(lorong21aNorth).flat(), ...Object.values(southWest).flat(), ...Object.values(bachok).flat(), ...Object.values(lorong7).flat(), ...Object.values(lorong20).flat(), ...Object.values(westerhout).flat(), ...Object.values(south1416).flat(), ...Object.values(lorong12South).flat(), ...Object.values(lorong23).flat(), ...Object.values(lorong22).flat(), ...Object.values(guillemard).flat(), ...Object.values(southLanes).flat(), ...Object.values(aljunied).flat(), ...Object.values(lorong22East).flat(), ...Object.values(lorong25).flat(), ...Object.values(lorong25a).flat(), ...Object.values(lorong24).flat(), ...Object.values(lorong24a).flat(), ...Object.values(lorong26).flat(), ...Object.values(lorong28).flat(), ...Object.values(lorong30).flat()].includes(id);
   if (!coordinates.some(inside) && !extra) continue;
-  if(tags.highway && (names.includes(tags.name) || [...lorong17.lane, ...lorong19.lane, ...lorong19.bachok, ...lorong21.lane, ...lorong21.bachok, ...lorong14.lane, ...lorong14.talma, ...lorong16.lane, ...lorong18.lane, ...lorong18.westerhout].includes(id))) roads.push({id,name:tags.name,oneway:tags.oneway??'unknown',lanes:Number(tags.lanes)||1,coordinates});
+  if (extension && !extra) continue;
+  if(tags.highway && (names.includes(tags.name) || [...lorong17.lane, ...lorong19.lane, ...lorong19.bachok, ...lorong21.lane, ...lorong21.bachok, ...lorong14.lane, ...lorong14.talma, ...lorong16.lane, ...lorong18.lane, ...lorong18.westerhout, ...simsNorth.mouths, ...simsNorth.avenueEast, ...geylang352.geylangRoad, ...lorong17North.lane, ...lorong1921North.lorong19, ...lorong1921North.joining, ...lorong1921North.lorong21, ...lorong21aNorth.lane, ...southWest.lorong6, ...southWest.lorong8, ...southWest.lorong12, ...southWest.service, ...bachok.lane, ...lorong7.lane, ...lorong7.sims, ...lorong20.north, ...lorong20.south, ...lorong20.ends, ...westerhout.ways, ...westerhout.stub, ...south1416.lorong14Ways, ...south1416.lorong16Ways, ...south1416.guillemard, ...lorong12South.ways, ...lorong12South.guillemard, ...lorong12South.guillemardWest, ...lorong23.lane, ...lorong23.geylangRoad, ...lorong22.lane, ...guillemard.eastbound, ...guillemard.westbound, ...southLanes.lorong4, ...southLanes.lorong6, ...southLanes.lorong8, ...southLanes.service, ...aljunied.northbound, ...aljunied.southbound, ...lorong22East.lane, ...lorong25.lane, ...lorong25.geylangRoad, ...lorong25.sims, ...lorong25a.lane, ...lorong24.lane, ...lorong24.suka, ...lorong24.molekWay, ...lorong24.guillemard, ...lorong24a.lane, ...lorong24a.guillemardWays, ...lorong24a.geylangWays, ...lorong26.lane, ...lorong26.guillemardWays, ...lorong28.lane, ...lorong28.geylangWays, ...lorong28.guillemardWays, ...lorong30.lane, '474677979', '639990455', '660072237'].includes(id))) roads.push({id,name:tags.name??'Service road',oneway:tags.oneway??'unknown',lanes:Number(tags.lanes)||1,coordinates});
   // Q10: retain the alley AND its pedestrian continuation. These do not take
   // part in automatic street-front selection or inherit vehicle lane widths.
   if (['695010162', '1223458240'].includes(id)) paths.push({id,highway:tags.highway,service:tags.service??null,coordinates});
@@ -135,6 +407,11 @@ const shifted = (a, b, metres) => {
   const o = [-dz / length * metres / k, dx / length * metres].map(v => v / 111320);
   return [a, b].map(p => [p[0] + o[0], p[1] + o[1]]);
 };
+// The point `metres` before a way's first point, on the line of its first segment: a lane run on past the extract's edge.
+const before = (coordinates, metres) => {
+  const [a, b] = coordinates, k = Math.cos(a[1] * Math.PI / 180), length = Math.hypot((a[0] - b[0]) * k, a[1] - b[1]) * 111320;
+  return [a[0] + (a[0] - b[0]) * metres / length, a[1] + (a[1] - b[1]) * metres / length];
+};
 const corridors = [
   { name: 'Lorong 17 Geylang', halfWidth: 13, path: chain(lorong17.lane) },
   { name: 'Geylang Road to Lorong 17', halfWidth: 13, path: [...chain(['632255677']).reverse(), wayCoordinates.get('660070909')[0]] },
@@ -160,7 +437,88 @@ const corridors = [
   // link, carried about 18 m past Lorong 18's junction to take in the east corner.
   { name: 'Lorong 18 Geylang', halfWidth: 13, path: chain(lorong18.lane.slice(1)).reverse() },
   { name: 'Geylang Road, Lorong 21 to Lorong 18', halfWidth: 13, path: [along([...wayCoordinates.get('660071186')].reverse(), 18), ...chain(['666816964'])] },
+  // The north side of Sims Avenue: west from Lorong 17's junction past No. 135, and east from the Lorong 21 link to Lorong
+  // 21A's junction, about 80 m along the way past Lorong 21.
+  { name: 'Sims Avenue, No. 135 to Lorong 17', halfWidth: 12, path: chain(['649794626', '666804804', '475336751', '727628958']) },
+  // Geylang Road on from the Lorong 18 link, east past No. 364 to about 4 m short of the extract's last Geylang Road node.
+  { name: 'Geylang Road, Lorong 18 to No. 364', halfWidth: 13, path: [along(wayCoordinates.get('632265797'), 4), ...wayCoordinates.get('632265797').slice(1), ...wayCoordinates.get('660071185').slice(1), along([...wayCoordinates.get('660071186')].reverse(), 18)] },
+  // Lorong 17 north of Sims Avenue, from the extract's north edge to the avenue's centreline.
+  { name: 'Lorong 17 Geylang, north of Sims Avenue', halfWidth: 13, path: [along(wayCoordinates.get('475948499'), 14), ...chain(['475948499', '632832138', '708456470', '708456471']).slice(1)] },
+  // Lorong 19 north of Sims Avenue from the extract's north edge to the avenue, the road east to Lorong 21, and Lorong 21
+  // from the avenue to about 12 m past the extract's north edge, to take in the front of dMC (No. 51), which straddles it.
+  { name: 'Lorong 19 Geylang, north of Sims Avenue', halfWidth: 13, path: chain([...lorong1921North.lorong19, '666807374']) },
+  { name: 'Lorong 19 Geylang, the road to Lorong 21', halfWidth: 12, path: chain(lorong1921North.joining) },
+  { name: 'Lorong 21 Geylang, north of Sims Avenue', halfWidth: 13, path: [...chain(['666807857', ...lorong1921North.lorong21.slice(0, -1)]), along(wayCoordinates.get('666807859'), 30)] },
+  // Lorong 21A from Sims Avenue's centreline to about 12 m past the extract's north edge, to take in its plots' fronts.
+  { name: 'Lorong 21A Geylang, north of Sims Avenue', halfWidth: 13, path: [...chain(['666579841', '465490349', '666579842']), along(wayCoordinates.get('666579843'), 38)] },
+  // Carried on past Lorong 21A to the Lorong 23 corner, about 25 m along the next way (open question 91).
+  // Lorongs 6, 8, 10 and 12 from the extract's south edge north into the study rectangle, and the service road from the
+  // extract's edge to Lorong 6 (open question 92).
+  // Lorongs 6 and 12 start about 15 and 12 m south of the extract's edge, to take in the fronts of the plots straddling it.
+  { name: 'Lorong 6 Geylang, south', halfWidth: 12, path: [along([...wayCoordinates.get('666008221')].reverse(), 15), ...chain(['666008222', '666007653', '666007652', '666007655'])] },
+  { name: 'Lorong 8 Geylang, south', halfWidth: 12, path: [along(wayCoordinates.get('666008581'), 10), wayCoordinates.get('666008581').at(-1)] },
+  { name: 'Lorong 10 Geylang, south', halfWidth: 12, path: chain(['632263018']) },
+  { name: 'Lorong 12 Geylang, south', halfWidth: 12, path: [along(wayCoordinates.get('666011234'), 12), ...chain(['666011233', '666010666', '666010667'])] },
+  // It ran from 22 m along its first way, at the old extract edge; since 22 November 2026 it runs to the road's south end.
+  // The lane carries on past the source's last node between the blocks at its south end, as photographed, so the corridor runs 12 m further.
+  { name: 'Service road between Lorongs 4 and 6', halfWidth: 9, path: [before(wayCoordinates.get('782605023'), 12), ...wayCoordinates.get('782605023'), ...[...wayCoordinates.get('111737898')].reverse().slice(1)] },
+  // Lorong Bachok from Lorong 19's junction to Lorong 21's (open question 93).
+  { name: 'Lorong Bachok', halfWidth: 10, path: chain(['23513607', '666807846', '762269508', '666807847']) },
+  // Lorong 7 runs on north past the extract's edge to Sims Avenue, as its ways point, to reach Winsome Apartments' front.
+  { name: 'Lorong 7 Geylang', halfWidth: 10, path: [before(wayCoordinates.get('666812086'), 36), ...chain(lorong7.lane)] },
+  { name: 'Sims Avenue, west of the study rectangle', halfWidth: 12, path: chain(lorong7.sims) },
+  // The lane's south ways are drawn northward, so they are chained and turned to run on from its north ways.
+  { name: 'Lorong 20 Geylang', halfWidth: 10, path: [...chain(lorong20.north), ...chain(lorong20.south).reverse().slice(1)] },
+  { name: 'Geylang Road, No. 364 to Lorong 20', halfWidth: 13, path: chain(['660071500']) },
+  { name: 'Guillemard Road at Lorong 20', halfWidth: 12, path: chain(['476106531', '787017477']) },
+  { name: 'Westerhout Road, Lorong 16 to Lorong 20', halfWidth: 9, path: chain(['644902168', '784675505', '23513327', '644902167', '666020390', '666020389']) },
+  { name: 'Lorong 18 Geylang, south of Westerhout Road', halfWidth: 9, path: chain(['632503609', '632503610']) },
+  { name: 'Lorong 14 Geylang, south to Guillemard Road', halfWidth: 11, path: chain(['762862447', ...south1416.lorong14Ways]) },
+  { name: 'Lorong 16 Geylang, south to Guillemard Road', halfWidth: 11, path: chain([...south1416.lorong16Ways, '632249196']) },
+  { name: 'Guillemard Road, Lorong 14 to Lorong 16', halfWidth: 12, path: chain(south1416.guillemard) },
+  { name: 'Lorong 12 Geylang, south to Guillemard Road', halfWidth: 11, path: chain(lorong12South.ways) },
+  { name: 'Guillemard Road, Lorong 12 to Lorong 14', halfWidth: 12, path: chain(lorong12South.guillemard) },
+  { name: 'Guillemard Road, west of Lorong 12', halfWidth: 12, path: chain(lorong12South.guillemardWest) },
+  // The lane's ways are drawn northward from Geylang Road; it runs on past Sims Avenue's end to the Thai-Pore Centre.
+  { name: 'Lorong 23 Geylang', halfWidth: 10, path: chain(lorong23.lane) },
+  // Lorong 22's ways are drawn northward from Guillemard Road.
+  { name: 'Lorong 22 Geylang', halfWidth: 10, path: chain(lorong22.lane) },
+  { name: 'Guillemard Road, Lorong 16 to Lorong 20', halfWidth: 12, path: chain(guillemard.eastbound) },
+  { name: 'Guillemard Road, south side, Lorong 20 to Lorong 16', halfWidth: 10, path: chain(guillemard.westbound) },
+  { name: 'Lorong 4 Geylang', halfWidth: 10, path: chain(southLanes.lorong4) },
+  { name: 'Lorong 6 Geylang, to Guillemard Road', halfWidth: 10, path: chain(southLanes.lorong6) },
+  { name: 'Lorong 8 Geylang, to Guillemard Road', halfWidth: 13, path: chain(southLanes.lorong8) },
+  { name: 'Service road between Lorongs 4 and 6, south', halfWidth: 8, path: chain(southLanes.service) },
+  { name: 'Aljunied Road, west side', halfWidth: 12, path: chain(aljunied.northbound) },
+  { name: 'Aljunied Road, east side', halfWidth: 12, path: chain(aljunied.southbound) },
+  { name: 'Lorong 22 Geylang, east carriageway', halfWidth: 11, path: chain(lorong22East.lane) },
+  // Lorong 25's ways are drawn northward from Geylang Road; Geylang Road's are drawn westward to Aljunied Road.
+  { name: 'Lorong 25 Geylang', halfWidth: 10, path: chain(lorong25.lane) },
+  { name: 'Geylang Road, Lorong 25A to Aljunied Road', halfWidth: 13, path: chain(lorong25.geylangRoad) },
+  { name: 'Sims Avenue, Aljunied Road to Lorong 25A', halfWidth: 12, path: chain(lorong25.sims) },
+  // Lorong 25A's ways are drawn southward from Sims Avenue.
+  { name: 'Lorong 25A Geylang', halfWidth: 10, path: chain(lorong25a.lane) },
+  // Lorong 24's ways are drawn southward from Geylang Road; Jalan Suka and Jalan Molek westward from the lane.
+  { name: 'Lorong 24 Geylang', halfWidth: 10, path: chain(lorong24.lane) },
+  { name: 'Jalan Suka', halfWidth: 8, path: chain(lorong24.suka) },
+  { name: 'Jalan Molek', halfWidth: 8, path: chain(lorong24.molekWay) },
+  // Lorong 24A's ways are drawn northward from Guillemard Road; Geylang Road runs on from Lorong 25A past both lanes.
+  { name: 'Lorong 24A Geylang', halfWidth: 9, path: chain(lorong24a.lane) },
+  { name: 'Geylang Road, Lorong 26 to Lorong 25A', halfWidth: 13, path: chain(lorong24a.geylangWays) },
+  // Guillemard Road's eastbound carriageway from Lorong 22 to Lorong 26; the westbound one runs within its reach.
+  { name: 'Guillemard Road, Lorong 22 to Lorong 28', halfWidth: 12, path: chain(['474494406', '474494407', '632829883', '476106535', '474494408', '474494623']) },
+  // Lorong 26's ways are drawn northward from Guillemard Road to Geylang Road.
+  { name: 'Lorong 26 Geylang', halfWidth: 9, path: chain(lorong26.lane) },
+  // Lorong 28 is one-way southward; Geylang Road's ways run westward from Lorong 30 to Lorong 26's mouth.
+  { name: 'Lorong 28 Geylang', halfWidth: 9, path: chain(lorong28.lane) },
+  { name: 'Geylang Road, Lorong 30 to Lorong 26', halfWidth: 13, path: chain(lorong28.geylangWays) },
+  { name: 'Guillemard Road, Lorong 28 to Lorong 30', halfWidth: 12, path: chain(['474495069', '474677980', '639990455', '474677979']) },
+  // Lorong 30's ways are drawn northward from Guillemard Road; Geylang Road runs on westward from Lorong 32.
+  { name: 'Lorong 30 Geylang', halfWidth: 9, path: chain(lorong30.lane) },
+  { name: 'Geylang Road, Lorong 32 to Lorong 30', halfWidth: 13, path: chain(['660072237']) },
+  { name: 'Geylang Road, Lorong 20 to Lorong 23', halfWidth: 13, path: [...chain(lorong23.geylangRoad.slice(0, 2)).reverse(), ...[...wayCoordinates.get('660071499')].reverse().slice(1)].reverse() },
+  { name: 'Sims Avenue, Lorong 21 to Lorong 21A', halfWidth: 12, path: [along(wayCoordinates.get('632842880'), 10), ...wayCoordinates.get('632842880').slice(1), along(wayCoordinates.get('475337630'), 25)] },
 ];
-const map={origin:[103.8773,1.3131],bounds,corridors,source:'https://api.openstreetmap.org/api/0.6/map?bbox=103.8758,1.3110,103.8812,1.3155',retrieved:'2026-09-28',licence:'ODbL-1.0',roads,buildings,paths,contextRoads};
+const map={origin:[103.8773,1.3131],bounds,corridors,source:'https://api.openstreetmap.org/api/0.6/map?bbox=103.8758,1.3110,103.8812,1.3155',retrieved:'2026-09-28',extension:{source:'https://api.openstreetmap.org/api/0.6/map?bbox=103.8758,1.3095,103.8822,1.3155',retrieved:'2026-11-22'},extensionEast:{source:'https://api.openstreetmap.org/api/0.6/map?bbox=103.8822,1.3095,103.8832,1.3135',retrieved:'2026-11-28'},extensionLorong25:{source:'https://api.openstreetmap.org/api/0.6/map?bbox=103.8822,1.3131,103.8834,1.3158',retrieved:'2026-11-28'},extensionLorong24:{source:'https://api.openstreetmap.org/api/0.6/map?bbox=103.8826,1.3100,103.8845,1.3133',retrieved:'2026-11-28'},extensionGeylangEast:{source:'https://api.openstreetmap.org/api/0.6/map?bbox=103.8834,1.3131,103.8850,1.3140',retrieved:'2026-11-30'},extensionLorong26:{source:'https://api.openstreetmap.org/api/0.6/map?bbox=103.8845,1.3100,103.8856,1.3134',retrieved:'2026-11-30'},extensionLorong28:{source:'https://api.openstreetmap.org/api/0.6/map?bbox=103.8854,1.3105,103.8866,1.3140',retrieved:'2026-11-30'},licence:'ODbL-1.0',roads,buildings,paths,contextRoads};
 fs.writeFileSync(new URL('../public/map.json',import.meta.url),JSON.stringify(map));
 console.log(JSON.stringify({roads:roads.length,buildings:buildings.length,lorongs:roads.filter(r=>r.name.startsWith('Lorong')).map(r=>({id:r.id,name:r.name,oneway:r.oneway}))},null,2));
