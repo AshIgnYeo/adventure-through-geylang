@@ -486,8 +486,12 @@ Started: 10 October 2026.
     - **Recommendation:** yes, done, carried two lanes further than recommended.
 117. **Lorongs 33 and 35 north of Geylang Road next, then Lorongs 32 and 34 south of it?**
     - **Evidence:** the Geylang Road extract east of Lorong 31 holds the plots behind the rows just walked: on Lorong 33 Nos. 1-15 and No. 16 (eight storeys) with No. 8, and on Lorong 35 a few more, both lanes running north past 1.3150 N to Sims Avenue. South of Geylang Road it holds about 60 outlines between Lorongs 32 and 36, among them Centro Mans, Leshan Gardens, Bluwel, the pre-war terrace houses, Geylang Heritage, The Etage and Sunflower Lodge, with the lanes running south past 1.3130 N to Guillemard Road. Both need further narrow extracts.
+    - **Status:** Lorongs 33 and 35 done on 2 December 2026, 29 outlines; see [the Lorongs 33 and 35 brief](lorong-33-brief.md). KartaView's May 2023 drives run up Lorong 33 and down Lorong 35. Lorongs 32 and 34 south of Geylang Road are not started.
+    - **Recommendation:** the north lanes are done as recommended; the south lanes follow under question 118.
+118. **Sims Avenue's south side from No. 472 to No. 512 next, then Lorongs 32 and 34 south of Geylang Road?**
+    - **Evidence:** the Lorong 35 extract holds a row of two-storey shophouses on the south side of Sims Avenue between Lorong 31's east side and Lorong 35, Nos. 472-486 west of Lorong 33 and Nos. 488-512 east of it (PK Records at No. 488A), about 22 outlines, with one more east of Lorong 35. KartaView's May 2023 drives pass along Sims Avenue there. South of Geylang Road, about 60 outlines between Lorongs 32 and 36 wait, and those lanes run south past the extracts to Guillemard Road.
     - **Status:** not started.
-    - **Recommendation:** Lorongs 33 and 35 to Sims Avenue as the next walk, keeping to the north lanes in order, then Lorongs 32 and 34 to Guillemard Road.
+    - **Recommendation:** the Sims Avenue row first, since it closes the blocks just walked, then Lorongs 32 and 34 with a narrow extract reaching Guillemard Road.
     - **Decision needed:** whether to keep that order.
 
 ## Settled

@@ -93,6 +93,7 @@ import { geylangNorth25a32 } from './geylang-north-25a-32-layout.mjs';
 import { lorong27 } from './lorong-27-layout.mjs';
 import { lorong29 } from './lorong-29-layout.mjs';
 import { geylang3136 } from './geylang-31-36-layout.mjs';
+import { lorong33 } from './lorong-33-layout.mjs';
 import { suiYuanJu } from './sui-yuan-ju-layout.mjs';
 import { tbss } from './tbss-layout.mjs';
 import { watDhammasatis } from './wat-dhammasatis-layout.mjs';
@@ -193,6 +194,7 @@ export const builderOwners = [
   { module: 'lorong-27', build: 'buildLorong27', ids: of(lorong27) },
   { module: 'lorong-29', build: 'buildLorong29', ids: of(lorong29) },
   { module: 'geylang-31-36', build: 'buildGeylang3136', ids: of(geylang3136) },
+  { module: 'lorong-33', build: 'buildLorong33', ids: of(lorong33) },
 ];
 
 /** Building id to the first entry that claims it, and every id claimed by more than one module. */
