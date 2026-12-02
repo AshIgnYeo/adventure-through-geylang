@@ -470,8 +470,13 @@ Started: 10 October 2026.
     - **Recommendation:** yes, done as recommended.
 113. **Geylang Road's north side from Lorong 25A to Lorong 31, with Masjid Khadijah, next?**
     - **Evidence:** every walk east of Aljunied Road has taken Geylang Road's south side with its lanes, so the north side from Lorong 25A to Lorong 31 is still empty: Masjid Khadijah (No. 583, way 454274728), the Yinchuan Building, Swee Guan Hokkien Mee and the corners of Lorongs 27, 27A and 29. Three shophouses east of Lorong 30's corner on the south side also wait for a Geylang Road walk, since they stand farther from the road's mapped centreline than its corridor reaches. KartaView's May 2023 drives run along Geylang Road westward (sequence 8344809, frames 2580-2590 and 2891-2899, and sequence 8344889, frames 1850-1858).
+    - **Status:** done on 2 December 2026, 18 outlines from a narrow extract of Geylang Road's north side, which also held the three south-side shophouses and the rest of the arcade to Lorong 30; see [the Geylang Road north brief](geylang-north-25a-32-brief.md). The walk also found that Geylang Road between Lorongs 30 and 32 and two pieces of Guillemard Road, listed for Lorong 30, had never loaded; they are in the map now. Masjid Khadijah is modelled as massing with its parapet, finials, arches and scalloped wall; a closer model, and whether it should carry its name, stays with question 84.
+    - **Recommendation:** yes, done as recommended, with the north side running on to Lorong 32.
+114. **Lorongs 27 and 27A north of Geylang Road next?**
+    - **Evidence:** the Geylang Road north extract holds 44 more outlines along the lanes north of the road: on Lorong 27 the Poh Tiong Kiong Temple (No. 19), the Citariya Centre (No. 30), The Alcove, Metro Loft, The Centren and Excellence Mansions; on Lorong 27A the Tiang Lim Association (No. 25); the Nan Hai Fei Lai Guan Yin Monastery and Soon Thian Keing (Tua Konsi); and on Lorongs 29 and 31 Torieview Mansions, Thong Kheng Charitable and The Edelweiss Residences. The extract stops at 1.3150 N, so the lanes' north ends towards Sims Avenue may need another extract. KartaView's May 2023 drives would need checking for coverage inside the lanes.
     - **Status:** not started.
-    - **Recommendation:** yes, as the next walk, from a narrow extract of Geylang Road's north side. Masjid Khadijah is a gazetted heritage mosque, so it may deserve a closer model than massing once its frames are seen.
+    - **Recommendation:** yes, Lorongs 27 and 27A together as the next walk, then Lorongs 29 and 31. The temples and associations stay unnamed under question 84.
+    - **Decision needed:** whether to walk Lorongs 27 and 27A next.
 
 ## Settled
 
