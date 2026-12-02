@@ -510,9 +510,13 @@ Started: 10 October 2026.
     - **Recommendation:** yes, done as recommended.
 123. **Geylang Road from Lorongs 35 and 36 east to Lorong 40, with Lorongs 38 and 40, next?**
     - **Evidence:** the Lorong 36 extract reaches 103.8896 E and holds The Water Edge on Lorong 38, Nos. 16-24 Lorong 40, the Esso station at No. 638 Geylang Road and the Teambuild Centre on the north side, with the row east of Lorong 35 (orange and cream shophouses seen from Sims Avenue and Geylang Road). Geylang Road's north side between Lorongs 35 and 37 and the lanes beyond need checking for coverage, and the extracts stop at 103.8896 E.
+    - **Status:** Geylang Road done on 2 December 2026 from Lorongs 35 and 36 to Lorongs 37 and 42, 21 outlines from a narrow extract and KartaView's drive of 16 May 2023; see [the Geylang Road, Lorongs 35 and 36 to Lorongs 37 and 42 brief](geylang-36-42-brief.md). A row of shophouses east of Lorong 35 has no outlines in the source. The lanes follow under question 124.
+    - **Recommendation:** Geylang Road done, carried on to Lorong 42.
+124. **Lorongs 38 and 40 south of Geylang Road next, then Geylang Road beyond Lorong 42?**
+    - **Evidence:** the Geylang Road extract east of Lorong 35 holds The Water Edge on Lorong 38, Lorong 40's houses (Nos. 2-24) and Park 1 Suites (No. 8) along the lane that runs west behind the south row, and a dense block of small outlines east of Lorong 40 around 103.8899 E. Geylang Road's south side runs on past Lorong 42 (Nos. 672-694), and the north side past Lorong 37 has an eight-storey pair and a school on Lorong 39. The extracts stop at 103.8908 E.
     - **Status:** not started.
-    - **Recommendation:** yes, Geylang Road's two sides from Lorongs 35 and 36 to Lorong 40 first, then the lanes, with a narrow extract further east when needed.
-    - **Decision needed:** whether to keep going east along Geylang Road.
+    - **Recommendation:** Lorongs 38 and 40 next, then Geylang Road beyond Lorong 42 with a narrow extract further east.
+    - **Decision needed:** whether to keep that order.
 
 ## Settled
 
