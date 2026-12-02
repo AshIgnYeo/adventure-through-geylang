@@ -514,9 +514,13 @@ Started: 10 October 2026.
     - **Recommendation:** Geylang Road done, carried on to Lorong 42.
 124. **Lorongs 38 and 40 south of Geylang Road next, then Geylang Road beyond Lorong 42?**
     - **Evidence:** the Geylang Road extract east of Lorong 35 holds The Water Edge on Lorong 38, Lorong 40's houses (Nos. 2-24) and Park 1 Suites (No. 8) along the lane that runs west behind the south row, and a dense block of small outlines east of Lorong 40 around 103.8899 E. Geylang Road's south side runs on past Lorong 42 (Nos. 672-694), and the north side past Lorong 37 has an eight-storey pair and a school on Lorong 39. The extracts stop at 103.8908 E.
+    - **Status:** Lorongs 38 and 40 done on 2 December 2026, 32 outlines from KartaView's drive of 18 May 2023; see [the Lorongs 38 and 40 brief](lorong-38-40-brief.md). Geylang Road beyond Lorong 42 follows under question 125.
+    - **Recommendation:** the lanes are done as recommended.
+125. **Geylang Road beyond Lorongs 39 and 42 next?**
+    - **Evidence:** the Geylang Road extract east of Lorong 35 holds the south side's two-storey shophouses from No. 672 to No. 694 east of Lorong 42, and on the north side east of the blue building an eight-storey pair (ways 454444277 and 454444278), a two-storey outline and a school on Lorong 39. The extracts stop at 103.8908 E, and Geylang Road runs on east to Paya Lebar Road, so further narrow extracts are needed. KartaView's May 2023 drives along Geylang Road continue east (sequence 8344809, frame 488, and sequence 8344889, frames 944 and 1418).
     - **Status:** not started.
-    - **Recommendation:** Lorongs 38 and 40 next, then Geylang Road beyond Lorong 42 with a narrow extract further east.
-    - **Decision needed:** whether to keep that order.
+    - **Recommendation:** yes, both sides from Lorongs 39 and 42 east to Lorong 44, from a narrow extract east of 103.8900 E.
+    - **Decision needed:** whether to keep going east.
 
 ## Settled
 
