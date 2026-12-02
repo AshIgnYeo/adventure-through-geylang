@@ -502,9 +502,13 @@ Started: 10 October 2026.
     - **Recommendation:** done as recommended, with the Guillemard Road row split off.
 121. **Guillemard Road's north side from Lorong 32 to Lorong 36 next, then Lorong 36?**
     - **Evidence:** the Lorong 32 extract holds about fifteen two-storey shophouses facing Guillemard Road between Lorongs 32 and 36 (Nos. 359-371 and on east of Lorong 34), and three outlines east of Lorong 34 face Lorong 36, which runs from Geylang Road to Guillemard Road past the extracts' east edge at 103.8882 E. KartaView's May 2023 drives pass along Guillemard Road there (sequence 8344889, frame 2218, and sequence 8346441, frame 5639).
+    - **Status:** the Guillemard Road row done on 2 December 2026, 15 outlines from KartaView's drive of 19 May 2023; see [the Guillemard Road, Lorong 32 to Lorong 34 brief](guillemard-32-34-brief.md). The row east of Lorong 34 and Lorong 36 follow under question 122.
+    - **Recommendation:** the Guillemard Road row west of Lorong 34 is done as recommended.
+122. **Lorong 36 with Guillemard Road's north side from Lorong 34 to Lorong 36 next?**
+    - **Evidence:** Lorong 36 runs from Geylang Road to Guillemard Road at about 103.8883 E, along the Geylang Road extract's east part and past the Lorong 32 extract's east edge at 103.8882 E, so a narrow extract east of it is needed. Three outlines east of Lorong 34 already face it, and the Geylang Road extract holds more along it (Nos. 26 and 30, and the blocks south of Seow Teck San at No. 608 Geylang Road). Guillemard Road's north side between Lorongs 34 and 36 continues the shophouse row.
     - **Status:** not started.
-    - **Recommendation:** the Guillemard Road row first, then Lorong 36 with a narrow extract east of 103.8882 E.
-    - **Decision needed:** whether to keep that order.
+    - **Recommendation:** yes, Lorong 36 with that stretch of Guillemard Road, from a narrow extract east of 103.8880 E.
+    - **Decision needed:** whether to walk it next.
 
 ## Settled
 
