@@ -498,9 +498,13 @@ Started: 10 October 2026.
     - **Recommendation:** Lorong 32 done as recommended; Lorong 34 split off.
 120. **Lorong 34 with the pre-war terraces and the Guillemard Road row next?**
     - **Evidence:** the Lorong 32 extract holds about 45 more outlines between Lorongs 32 and 36: ten pre-war terrace houses along the service lane in the middle of the block (the source names one Pre-War Double Storey Terrace Houses), Lorong 34's west side with No. 50 and Geylang Heritage (No. 34), its east side with Nos. 29-51 (Prime Edge, Central Meadows), The Etage and Sunflower Lodge behind the Geylang Road row, and about sixteen two-storey shophouses facing Guillemard Road between Lorongs 32 and 36 (Nos. 359-371 and on). KartaView's coverage inside Lorong 34 has not been checked.
+    - **Status:** Lorong 34 done on 2 December 2026, 32 outlines including the pre-war terrace houses, from KartaView's drive of 18 May 2023 up the lane; see [the Lorong 34 brief](lorong-34-brief.md). The Guillemard Road row follows under question 121.
+    - **Recommendation:** done as recommended, with the Guillemard Road row split off.
+121. **Guillemard Road's north side from Lorong 32 to Lorong 36 next, then Lorong 36?**
+    - **Evidence:** the Lorong 32 extract holds about fifteen two-storey shophouses facing Guillemard Road between Lorongs 32 and 36 (Nos. 359-371 and on east of Lorong 34), and three outlines east of Lorong 34 face Lorong 36, which runs from Geylang Road to Guillemard Road past the extracts' east edge at 103.8882 E. KartaView's May 2023 drives pass along Guillemard Road there (sequence 8344889, frame 2218, and sequence 8346441, frame 5639).
     - **Status:** not started.
-    - **Recommendation:** yes, Lorong 34 with the terraces, then the Guillemard Road row as its own walk if the lane proves as dense as Lorong 32.
-    - **Decision needed:** whether to walk Lorong 34 next.
+    - **Recommendation:** the Guillemard Road row first, then Lorong 36 with a narrow extract east of 103.8882 E.
+    - **Decision needed:** whether to keep that order.
 
 ## Settled
 
