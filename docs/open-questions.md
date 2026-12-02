@@ -490,9 +490,13 @@ Started: 10 October 2026.
     - **Recommendation:** the north lanes are done as recommended; the south lanes follow under question 118.
 118. **Sims Avenue's south side from No. 472 to No. 512 next, then Lorongs 32 and 34 south of Geylang Road?**
     - **Evidence:** the Lorong 35 extract holds a row of two-storey shophouses on the south side of Sims Avenue between Lorong 31's east side and Lorong 35, Nos. 472-486 west of Lorong 33 and Nos. 488-512 east of it (PK Records at No. 488A), about 22 outlines, with one more east of Lorong 35. KartaView's May 2023 drives pass along Sims Avenue there. South of Geylang Road, about 60 outlines between Lorongs 32 and 36 wait, and those lanes run south past the extracts to Guillemard Road.
+    - **Status:** the Sims Avenue row done on 2 December 2026, 22 outlines from KartaView's drive of 24 May 2023 along the avenue; see [the Sims Avenue, Nos. 472-512 brief](sims-472-512-brief.md). Lorongs 32 and 34 follow under question 119.
+    - **Recommendation:** the Sims Avenue row is done as recommended.
+119. **Lorongs 32 and 34 south of Geylang Road next?**
+    - **Evidence:** the Geylang Road extract east of Lorong 31 holds about 60 outlines between Lorongs 32 and 36 south of the Geylang Road row: on Lorong 32 Centro Mans (No. 20), No. 14 and No. 6 with a row of small outlines, Bluwel and Leshan Gardens between the lanes, the pre-war double-storey terrace houses, The Etage and Sunflower Lodge, and on Lorong 34 Geylang Heritage (No. 34) with Nos. 29 and 31. Both lanes run south past the extract's edge at 1.3130 N to Guillemard Road, so a narrow extract reaching it is needed.
     - **Status:** not started.
-    - **Recommendation:** the Sims Avenue row first, since it closes the blocks just walked, then Lorongs 32 and 34 with a narrow extract reaching Guillemard Road.
-    - **Decision needed:** whether to keep that order.
+    - **Recommendation:** yes, Lorongs 32 and 34 together, with an extract reaching Guillemard Road.
+    - **Decision needed:** whether to walk them next.
 
 ## Settled
 
