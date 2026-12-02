@@ -95,6 +95,7 @@ import { lorong29 } from './lorong-29-layout.mjs';
 import { geylang3136 } from './geylang-31-36-layout.mjs';
 import { lorong33 } from './lorong-33-layout.mjs';
 import { sims472 } from './sims-472-512-layout.mjs';
+import { lorong32 } from './lorong-32-layout.mjs';
 import { suiYuanJu } from './sui-yuan-ju-layout.mjs';
 import { tbss } from './tbss-layout.mjs';
 import { watDhammasatis } from './wat-dhammasatis-layout.mjs';
@@ -197,6 +198,7 @@ export const builderOwners = [
   { module: 'geylang-31-36', build: 'buildGeylang3136', ids: of(geylang3136) },
   { module: 'lorong-33', build: 'buildLorong33', ids: of(lorong33) },
   { module: 'sims-472-512', build: 'buildSims472', ids: of(sims472) },
+  { module: 'lorong-32', build: 'buildLorong32', ids: of(lorong32) },
 ];
 
 /** Building id to the first entry that claims it, and every id claimed by more than one module. */

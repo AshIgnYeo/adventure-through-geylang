@@ -494,9 +494,13 @@ Started: 10 October 2026.
     - **Recommendation:** the Sims Avenue row is done as recommended.
 119. **Lorongs 32 and 34 south of Geylang Road next?**
     - **Evidence:** the Geylang Road extract east of Lorong 31 holds about 60 outlines between Lorongs 32 and 36 south of the Geylang Road row: on Lorong 32 Centro Mans (No. 20), No. 14 and No. 6 with a row of small outlines, Bluwel and Leshan Gardens between the lanes, the pre-war double-storey terrace houses, The Etage and Sunflower Lodge, and on Lorong 34 Geylang Heritage (No. 34) with Nos. 29 and 31. Both lanes run south past the extract's edge at 1.3130 N to Guillemard Road, so a narrow extract reaching it is needed.
+    - **Status:** Lorong 32 done on 2 December 2026, 23 outlines from a narrow extract reaching Guillemard Road and KartaView's drive of 18 May 2023 down the lane; see [the Lorong 32 brief](lorong-32-brief.md). The block between the lanes proved denser than expected, so Lorong 34 follows under question 120.
+    - **Recommendation:** Lorong 32 done as recommended; Lorong 34 split off.
+120. **Lorong 34 with the pre-war terraces and the Guillemard Road row next?**
+    - **Evidence:** the Lorong 32 extract holds about 45 more outlines between Lorongs 32 and 36: ten pre-war terrace houses along the service lane in the middle of the block (the source names one Pre-War Double Storey Terrace Houses), Lorong 34's west side with No. 50 and Geylang Heritage (No. 34), its east side with Nos. 29-51 (Prime Edge, Central Meadows), The Etage and Sunflower Lodge behind the Geylang Road row, and about sixteen two-storey shophouses facing Guillemard Road between Lorongs 32 and 36 (Nos. 359-371 and on). KartaView's coverage inside Lorong 34 has not been checked.
     - **Status:** not started.
-    - **Recommendation:** yes, Lorongs 32 and 34 together, with an extract reaching Guillemard Road.
-    - **Decision needed:** whether to walk them next.
+    - **Recommendation:** yes, Lorong 34 with the terraces, then the Guillemard Road row as its own walk if the lane proves as dense as Lorong 32.
+    - **Decision needed:** whether to walk Lorong 34 next.
 
 ## Settled
 
