@@ -506,9 +506,13 @@ Started: 10 October 2026.
     - **Recommendation:** the Guillemard Road row west of Lorong 34 is done as recommended.
 122. **Lorong 36 with Guillemard Road's north side from Lorong 34 to Lorong 36 next?**
     - **Evidence:** Lorong 36 runs from Geylang Road to Guillemard Road at about 103.8883 E, along the Geylang Road extract's east part and past the Lorong 32 extract's east edge at 103.8882 E, so a narrow extract east of it is needed. Three outlines east of Lorong 34 already face it, and the Geylang Road extract holds more along it (Nos. 26 and 30, and the blocks south of Seow Teck San at No. 608 Geylang Road). Guillemard Road's north side between Lorongs 34 and 36 continues the shophouse row.
+    - **Status:** done on 2 December 2026, 34 outlines from a narrow extract, with Seow Teck San at the Geylang Road corner; see [the Lorong 36 brief](lorong-36-brief.md). The lane's east side south of its modern block is the river park.
+    - **Recommendation:** yes, done as recommended.
+123. **Geylang Road from Lorongs 35 and 36 east to Lorong 40, with Lorongs 38 and 40, next?**
+    - **Evidence:** the Lorong 36 extract reaches 103.8896 E and holds The Water Edge on Lorong 38, Nos. 16-24 Lorong 40, the Esso station at No. 638 Geylang Road and the Teambuild Centre on the north side, with the row east of Lorong 35 (orange and cream shophouses seen from Sims Avenue and Geylang Road). Geylang Road's north side between Lorongs 35 and 37 and the lanes beyond need checking for coverage, and the extracts stop at 103.8896 E.
     - **Status:** not started.
-    - **Recommendation:** yes, Lorong 36 with that stretch of Guillemard Road, from a narrow extract east of 103.8880 E.
-    - **Decision needed:** whether to walk it next.
+    - **Recommendation:** yes, Geylang Road's two sides from Lorongs 35 and 36 to Lorong 40 first, then the lanes, with a narrow extract further east when needed.
+    - **Decision needed:** whether to keep going east along Geylang Road.
 
 ## Settled
 
