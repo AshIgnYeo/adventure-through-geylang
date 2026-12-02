@@ -522,9 +522,13 @@ Started: 10 October 2026.
     - **Recommendation:** done as far as the terrace's break.
 126. **Geylang Road from No. 716 and Lorong 41 east towards Paya Lebar next?**
     - **Evidence:** the Geylang Road extract east of Lorong 42 holds the terrace from No. 716 to No. 736 on the south side and, on the north side east of Lorong 41, two outlines and Hock Kee House. Geylang Road runs on east to Paya Lebar Road, past Lorongs 43 and beyond, outside the extracts. KartaView's May 2023 drives along Geylang Road continue east (sequence 8344809, frame 479, and sequence 8344889, frame 1391).
+    - **Status:** done on 2 December 2026, 15 outlines from the extract east of Lorong 42 and KartaView's drive of 16 May 2023; see [the Geylang Road, Nos. 716-736 brief](geylang-716-736-brief.md). A narrow extract further east, read to check, holds no more outlines along Geylang Road as far as 103.8940 E.
+    - **Recommendation:** done as recommended.
+127. **The lanes north of Geylang Road between Lorongs 37 and 41 next?**
+    - **Evidence:** Lorongs 37, 39 and 41 run north from Geylang Road towards Sims Avenue. The extracts east of Lorong 35 already hold outlines along them: an eight-storey pair (ways 454444277 and 454444278), the school on Lorong 39 (No. 3), and several others between 1.3149 and 1.3162 N, and their north ends reach Sims Avenue past 1.3162 N. KartaView's coverage inside them has not been checked. Further east along Geylang Road, beyond 103.8940 E, the source has no outlines in the checked extract.
     - **Status:** not started.
-    - **Recommendation:** yes, both sides from No. 716 and Lorong 41 east to the next lane, from the existing extract and a narrow one further east.
-    - **Decision needed:** whether to keep going east, or to turn back to the lanes north of Geylang Road between Lorongs 37 and 41.
+    - **Recommendation:** yes, Lorongs 37, 39 and 41 north of Geylang Road, with an extract reaching Sims Avenue, rather than going further east along Geylang Road where the source thins out.
+    - **Decision needed:** whether to turn north to those lanes.
 
 ## Settled
 
