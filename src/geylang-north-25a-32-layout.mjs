@@ -55,7 +55,7 @@ export const geylangNorth25a32 = [
     signs: 'The boards read GYM and C.S.T.K. PTE LTD with a Castrol sign.',
     windows: row1.windows,
     blocks: [plain('red temple front', [.3, 11.7], [.05, 4.8], '#c0402a', .02, .04), plain('green glazed eaves', [0, 12.0], [4.8, 5.4], '#2e8a5a', .6, 1.2),
-      plain('gold pavilion', [5.0, 7.0], [5.4, 10.2], '#d8a830', .3, .6), plain('grey-blue corner face', [25.0, 31.7], [.2, 8.4], '#9aaabc', .006, .01), ...row1.blocks] }),
+      plain('gold pavilion', [5.0, 7.0], [5.4, 10.2], '#d8a830', .3, .6), plain('grey-blue corner face', [25.0, 30.9], [.2, 8.4], '#9aaabc', .006, .01), ...row1.blocks] }),
   plot({ id: 'gn-salmon', way: '454274720', storeys: 2, height: 8.6, roof: tiled, colours: { wall: '#e09a7a', frame: '#3a7a4a', glass: '#2e3438' }, frames: ['6427', '6429'],
     label: 'Geylang Road, north side, the salmon shophouses east of Lorong 27', address: 'North side of Geylang Road, east corner of Lorong 27',
     look: 'a pair of ornate two-storey shophouses on the east corner of Lorong 27, salmon red with green louvred shutters under arched heads', ...row2 }),

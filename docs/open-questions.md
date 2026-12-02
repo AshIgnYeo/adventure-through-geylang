@@ -474,9 +474,13 @@ Started: 10 October 2026.
     - **Recommendation:** yes, done as recommended, with the north side running on to Lorong 32.
 114. **Lorongs 27 and 27A north of Geylang Road next?**
     - **Evidence:** the Geylang Road north extract holds 44 more outlines along the lanes north of the road: on Lorong 27 the Poh Tiong Kiong Temple (No. 19), the Citariya Centre (No. 30), The Alcove, Metro Loft, The Centren and Excellence Mansions; on Lorong 27A the Tiang Lim Association (No. 25); the Nan Hai Fei Lai Guan Yin Monastery and Soon Thian Keing (Tua Konsi); and on Lorongs 29 and 31 Torieview Mansions, Thong Kheng Charitable and The Edelweiss Residences. The extract stops at 1.3150 N, so the lanes' north ends towards Sims Avenue may need another extract. KartaView's May 2023 drives would need checking for coverage inside the lanes.
+    - **Status:** done on 2 December 2026, 32 outlines from the Geylang Road north extract and a narrow extract of the lanes' north ends; see [the Lorongs 27 and 27A brief](lorong-27-brief.md). KartaView's May 2023 drives run the length of both lanes (sequence 8344809 up Lorong 27, sequence 8346441 down Lorong 27A). Six outlines nearer Lorong 29, Soon Thian Keing (Tua Konsi) among them, are left for that walk.
+    - **Recommendation:** yes, done as recommended.
+115. **Lorongs 29 and 31 north of Geylang Road next?**
+    - **Evidence:** the Geylang Road north extract holds about a dozen more outlines along Lorongs 29 and 31: the six east of Lorong 27A, with Soon Thian Keing (Tua Konsi), and on Lorong 29 Torieview Mansions (No. 8), Thong Kheng Charitable (No. 14) and No. 20, and on Lorong 31 The Edelweiss Residences (No. 11). The extract stops at 1.3150 N, short of Sims Avenue there, so the lanes' north ends need another narrow extract. KartaView's coverage inside the lanes has not been checked yet.
     - **Status:** not started.
-    - **Recommendation:** yes, Lorongs 27 and 27A together as the next walk, then Lorongs 29 and 31. The temples and associations stay unnamed under question 84.
-    - **Decision needed:** whether to walk Lorongs 27 and 27A next.
+    - **Recommendation:** yes, Lorongs 29 and 31 together as the next walk, with an extract reaching Sims Avenue.
+    - **Decision needed:** whether to walk Lorongs 29 and 31 next.
 
 ## Settled
 
