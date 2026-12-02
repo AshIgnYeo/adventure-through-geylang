@@ -1,18 +1,19 @@
 import * as pc from 'playcanvas';
 import {World, type MapData, type Point, type TileIndex} from './world';
 import { withAuthoredFootprints } from './authored-footprints.mjs';
+import { lorongPicks } from './lorong-picks.mjs';
 import './style.css';
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=el<HTMLCanvasElement>('scene');const enter=el<HTMLButtonElement>('enter');
 let active=false,paused=false;let yaw=0,pitch=0;let noticeTimer:number;
-const keys=new Set<string>();let moveX=0,moveZ=0,walkSpeed=3.3;
+const keys=new Set<string>();let moveX=0,moveZ=0,walkSpeed=6;
 let lookMode:'mouse'|'keyboard'='mouse';
 function notice(text:string){el('notice').textContent=text;el('notice').classList.add('visible');clearTimeout(noticeTimer);noticeTimer=window.setTimeout(()=>el('notice').classList.remove('visible'),2800);}
 async function start(){
   const device=await pc.createGraphicsDevice(canvas,{deviceTypes:[pc.DEVICETYPE_WEBGL2],antialias:true});
   device.maxPixelRatio=Math.min(window.devicePixelRatio,1.5);
   const options=new pc.AppOptions();options.graphicsDevice=device;options.batchManager=pc.BatchManager;options.componentSystems=[pc.RenderComponentSystem,pc.CameraComponentSystem,pc.LightComponentSystem];options.resourceHandlers=[pc.TextureHandler];
-  const app=new pc.AppBase(canvas);app.init(options);app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);app.setCanvasResolution(pc.RESOLUTION_AUTO);
+  const app=new pc.AppBase(canvas);app.init(options);app.maxDeltaTime=.25;app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);app.setCanvasResolution(pc.RESOLUTION_AUTO);
   const camera=new pc.Entity('First person');camera.addComponent('camera',{fov:65,nearClip:.08,farClip:600,clearColor:new pc.Color(.25,.35,.4),toneMapping:pc.TONEMAP_ACES});app.root.addChild(camera);
   // The tile index lets the street open around the walker and stream the rest. Without it, everything builds first.
   const [response,tiles]=await Promise.all([fetch('/map.json'),fetch('/tiles.json').catch(()=>null)]);if(!response.ok)throw new Error('Street data could not be loaded');const data=withAuthoredFootprints(await response.json()) as MapData;
@@ -32,6 +33,10 @@ async function start(){
   document.addEventListener('pointerlockchange',()=>{if(active&&!paused&&lookMode==='mouse'&&document.pointerLockElement!==canvas)menu(true);});
   enter.addEventListener('click',()=>{active=true;document.body.classList.add('playing');el('welcome').hidden=true;el('hud').hidden=false;el('crosshair').hidden=false;const touch=matchMedia('(pointer:coarse)').matches;el('touch-controls').hidden=!touch;notice(touch?'Left thumb to walk · Drag right to look':controlText());if(!touch)captureMouse();});
   el('menu').onclick=()=>menu(!paused);el('close').onclick=()=>menu(false);el('restart').onclick=()=>{reset();menu(false);notice('Back at Lorong 11');};
+  // The lorong picker: each walkable lorong, from its Geylang Road end. Streaming gets a larger share for a moment after a jump.
+  let burst=0;const lorongSelect=el<HTMLSelectElement>('lorong'),picks=lorongPicks(data,(p:Point)=>world.canWalk(p)) as unknown as {label:string;p:Point;yaw:number}[];
+  for(const [i,pick] of picks.entries())lorongSelect.add(new Option(pick.label,String(i)));
+  lorongSelect.onchange=()=>{const pick=picks[Number(lorongSelect.value)];lorongSelect.value='';if(!pick)return;pos=[pick.p[0],pick.p[1]];yaw=pick.yaw;pitch=-2;camera.setPosition(pos[0],1.68,pos[1]);camera.setEulerAngles(pitch,yaw,0);burst=90;menu(false);notice(pick.label);};
   el('about').onclick=()=>{menu(true);el('settings').hidden=true;el<HTMLDialogElement>('credits').showModal();};el('credits').addEventListener('close',()=>menu(false));
   el<HTMLSelectElement>('light').onchange=e=>world.setLight((e.target as HTMLSelectElement).value);
   el<HTMLInputElement>('touch-toggle').checked=matchMedia('(pointer:coarse)').matches;
@@ -54,16 +59,16 @@ async function start(){
   stick.addEventListener('pointerdown',e=>{if(paused)return;joystick=e.pointerId;stick.setPointerCapture(e.pointerId);moveStick(e);});stick.addEventListener('pointermove',moveStick);const endStick=()=>{joystick=null;moveX=moveZ=0;knob.style.transform='';};stick.addEventListener('pointerup',endStick);stick.addEventListener('pointercancel',endStick);
   let lastBoundary=0;
   // More of each frame goes to building while nobody is walking.
-  app.on('update',(elapsed:number)=>{world.stream(pos,active&&!paused?4:12);const dt=Math.min(elapsed,.05);if(!active||paused||document.hidden)return;
+  app.on('update',(elapsed:number)=>{world.stream(pos,burst>0?(burst--,16):active&&!paused?4:12);const dt=Math.min(elapsed,.25);if(!active||paused||document.hidden)return;
     if(lookMode==='keyboard'){
       yaw+=((keys.has('ArrowLeft')?1:0)-(keys.has('ArrowRight')?1:0))*72*dt;
       pitch+=((keys.has('ArrowUp')?1:0)-(keys.has('ArrowDown')?1:0))*48*dt;
     }
     pitch=Math.max(-65,Math.min(65,pitch));
     let x=moveX+(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0);let z=moveZ+(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0);const length=Math.max(1,Math.hypot(x,z));x/=length;z/=length;const rad=yaw*Math.PI/180;
-    const dx=(Math.cos(rad)*x-Math.sin(rad)*z)*walkSpeed*dt,dz=(-Math.sin(rad)*x-Math.cos(rad)*z)*walkSpeed*dt;
-    if(world.canWalk([pos[0]+dx,pos[1]]))pos[0]+=dx;
-    if(world.canWalk([pos[0],pos[1]+dz]))pos[1]+=dz;
+    // A slow frame still covers the full distance, in steps of at most 0.3 m so walls still stop the walker.
+    const dx=(Math.cos(rad)*x-Math.sin(rad)*z)*walkSpeed*dt,dz=(-Math.sin(rad)*x-Math.cos(rad)*z)*walkSpeed*dt,steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.3));
+    for(let i=0;i<steps;i++){if(world.canWalk([pos[0]+dx/steps,pos[1]]))pos[0]+=dx/steps;if(world.canWalk([pos[0],pos[1]+dz/steps]))pos[1]+=dz/steps;}
     if((Math.abs(dx)+Math.abs(dz)>.005)&&!world.canWalk([pos[0]+dx,pos[1]+dz])&&Date.now()-lastBoundary>5000){if(!world.inStudy(pos,5)){notice('Edge of this street study · Turn back to explore the lorongs');lastBoundary=Date.now();}}
     camera.setPosition(pos[0],1.68,pos[1]);camera.setEulerAngles(pitch,yaw,0);
   });

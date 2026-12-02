@@ -45,7 +45,7 @@ No account, location access or microphone permission is required. The completed 
 - **Desktop:** click the scene to capture the mouse, look around as in a first-person game, and use WASD to walk. Press Escape to release the mouse and open the menu.
 - **Keyboard look:** choose keyboard controls in the menu, then use the arrow keys to look and WASD to walk.
 - **Phone or tablet:** landscape orientation is recommended. Use the left joystick to walk and drag on the right to look.
-- **Menu:** choose the time of day, control mode, touch controls and walking speed, or return to the starting position.
+- **Menu:** choose the time of day, control mode, touch controls and walking speed (1-15 m/s), jump to the Geylang Road end of any walkable lorong, or return to the starting position.
 
 Review URLs can open directly opposite a model. For example:
 
