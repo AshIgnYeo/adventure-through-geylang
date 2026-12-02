@@ -478,9 +478,13 @@ Started: 10 October 2026.
     - **Recommendation:** yes, done as recommended.
 115. **Lorongs 29 and 31 north of Geylang Road next?**
     - **Evidence:** the Geylang Road north extract holds about a dozen more outlines along Lorongs 29 and 31: the six east of Lorong 27A, with Soon Thian Keing (Tua Konsi), and on Lorong 29 Torieview Mansions (No. 8), Thong Kheng Charitable (No. 14) and No. 20, and on Lorong 31 The Edelweiss Residences (No. 11). The extract stops at 1.3150 N, short of Sims Avenue there, so the lanes' north ends need another narrow extract. KartaView's coverage inside the lanes has not been checked yet.
+    - **Status:** done on 2 December 2026, 28 outlines from the Geylang Road north extract and a narrow extract reaching Sims Avenue; see [the Lorongs 29 and 31 brief](lorong-29-brief.md). KartaView's drive of 16 May 2023 runs down Lorong 31 and up Lorong 29. It also showed the west corner of Lorong 31 on Geylang Road as a yellow two-storey shophouse, so that end of the Geylang Road row is corrected. A cream block on Lorong 31's east side has no outline in the source and stands empty.
+    - **Recommendation:** yes, done as recommended.
+116. **Geylang Road east of Lorong 31 and Lorong 32 next?**
+    - **Evidence:** the Geylang Road row at Lorong 31's east corner (way 454438276, about 85 m of two-storey shophouses, pink with green awnings at the corner) is in the extracts but fronts Geylang Road, and only its corner was seen from the lane. On the south side, east of Lorong 32, the extracts hold six two-storey outlines (ways 395021655, 395021676, 395021712, 395021715, 395021682, 395021690), Leshan Gardens and No. 6 Lorong 32. The rest of both sides lies past 103.8872 E, so it needs another narrow extract. KartaView's drive of 15 May 2023 along Geylang Road (sequence 8344585) starts its westward run just east of Lorong 31.
     - **Status:** not started.
-    - **Recommendation:** yes, Lorongs 29 and 31 together as the next walk, with an extract reaching Sims Avenue.
-    - **Decision needed:** whether to walk Lorongs 29 and 31 next.
+    - **Recommendation:** yes, both sides of Geylang Road from Lorongs 31 and 32 east to Lorong 33 as the next walk, with Lorong 32's north end.
+    - **Decision needed:** whether to walk that stretch next.
 
 ## Settled
 

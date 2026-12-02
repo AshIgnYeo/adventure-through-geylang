@@ -31,7 +31,7 @@ Research and implementation from **2 December 2026**, under open questions 84 an
 | The grey building east of Lorong 29 | 454274730 | Grey, four storeys, ribbon windows over an eating house. | About 13.2 m |
 | No. 583, the mosque | 454274728 | Cream, two storeys, green crenellated parapet with finials, green pointed arches, behind a scalloped green wall. | About 9.2 m |
 | The house beside the mosque gate | 454274733 | Cream, three storeys, red tiled roof, a green arched gateway. | About 10 m |
-| The row to Lorong 31 | 454438277 | Ornate shophouses in cream, white and blue, then a cream three-storey block. | About 8.6 m and 11.8 m |
+| The row to Lorong 31 | 454438277 | Ornate shophouses in cream, white and blue, then a cream three-storey block, and a yellow two-storey shophouse at the Lorong 31 corner (corrected on the Lorongs 29 and 31 walk). | About 8.6 m and 11.8 m |
 | No. 538 and the arcade to Lorong 30 | 395021687, 395021744, 395021660, 395021680, 395021698, 395021697 | A two-storey arcade, its upper floor faced in red brick with white-shuttered windows under a red tiled roof. | About 8 m |
 
 Use `?review=gn-temple-row`, `?review=gn-salmon`, `?review=gn-cream-pair`, `?review=gn-row-27a`, `?review=gn-row-29`, `?review=gn-glass`, `?review=gn-arched`, `?review=gn-29-corner`, `?review=gn-yinchuan`, `?review=gn-583`, `?review=gn-gate-house`, `?review=gn-row-31` and `?review=gs-arcade-1` to `?review=gs-arcade-6`.

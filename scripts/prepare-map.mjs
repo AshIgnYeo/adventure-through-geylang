@@ -397,10 +397,11 @@ const lorong27 = {
 // Lorongs 29 and 31 from Geylang Road to Sims Avenue (2 December 2026), from the Geylang Road north extract and a
 // narrow one of the lanes' north ends. Lorong 29 is one-way northward and its ways are drawn from Geylang Road;
 // Lorong 31 is one-way southward and its ways are drawn from Sims Avenue. Sims Avenue runs on east past Lorong 31.
+// The Geylang Road row at Lorong 31's east corner (way 454438276) is left for a Geylang Road walk east of the lane.
 const lorong29 = {
   west: ['454274725', '454274723', '454274722', '454254107', '454254106', '454254105', '454254104', '454254110', '454254111', '454254101', '454254100', '454254099', '454274737'],
   middle: ['1223449170', '454274735', '1223449169', '454274757', '454274756', '454274754', '393126266', '454274752', '454274749', '454274747'],
-  east31: ['454438276', '454438273', '454438274', '1565036955', '454442985', '454442986'],
+  east31: ['454438273', '454438274', '1565036955', '454442985', '454442986'],
   lane: ['877454996', '23513309', '745001210'],
   lane31: ['23516068', '666019720', '666019719', '666019718', '632859608', '666834781', '666834780', '632865271', '666834779', '666834778', '632859609', '666834777'],
   sims: ['762303214', '762303213', '666019157', '747788802', '666019721', '747788801'],
