@@ -482,9 +482,13 @@ Started: 10 October 2026.
     - **Recommendation:** yes, done as recommended.
 116. **Geylang Road east of Lorong 31 and Lorong 32 next?**
     - **Evidence:** the Geylang Road row at Lorong 31's east corner (way 454438276, about 85 m of two-storey shophouses, pink with green awnings at the corner) is in the extracts but fronts Geylang Road, and only its corner was seen from the lane. On the south side, east of Lorong 32, the extracts hold six two-storey outlines (ways 395021655, 395021676, 395021712, 395021715, 395021682, 395021690), Leshan Gardens and No. 6 Lorong 32. The rest of both sides lies past 103.8872 E, so it needs another narrow extract. KartaView's drive of 15 May 2023 along Geylang Road (sequence 8344585) starts its westward run just east of Lorong 31.
+    - **Status:** done on 2 December 2026, 27 outlines from a narrow extract east of Lorong 31, carried on to Lorongs 35 and 36; see [the Geylang Road, Lorongs 31 and 32 to Lorongs 35 and 36 brief](geylang-31-36-brief.md). The KartaView frames found there are about 40 m apart, so the middle of the south terrace has approximate colours.
+    - **Recommendation:** yes, done, carried two lanes further than recommended.
+117. **Lorongs 33 and 35 north of Geylang Road next, then Lorongs 32 and 34 south of it?**
+    - **Evidence:** the Geylang Road extract east of Lorong 31 holds the plots behind the rows just walked: on Lorong 33 Nos. 1-15 and No. 16 (eight storeys) with No. 8, and on Lorong 35 a few more, both lanes running north past 1.3150 N to Sims Avenue. South of Geylang Road it holds about 60 outlines between Lorongs 32 and 36, among them Centro Mans, Leshan Gardens, Bluwel, the pre-war terrace houses, Geylang Heritage, The Etage and Sunflower Lodge, with the lanes running south past 1.3130 N to Guillemard Road. Both need further narrow extracts.
     - **Status:** not started.
-    - **Recommendation:** yes, both sides of Geylang Road from Lorongs 31 and 32 east to Lorong 33 as the next walk, with Lorong 32's north end.
-    - **Decision needed:** whether to walk that stretch next.
+    - **Recommendation:** Lorongs 33 and 35 to Sims Avenue as the next walk, keeping to the north lanes in order, then Lorongs 32 and 34 to Guillemard Road.
+    - **Decision needed:** whether to keep that order.
 
 ## Settled
 
