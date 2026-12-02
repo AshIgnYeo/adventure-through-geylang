@@ -101,6 +101,7 @@ import { guillemard3234 } from './guillemard-32-34-layout.mjs';
 import { lorong36 } from './lorong-36-layout.mjs';
 import { geylang3642 } from './geylang-36-42-layout.mjs';
 import { lorong3840 } from './lorong-38-40-layout.mjs';
+import { geylang4244 } from './geylang-42-44-layout.mjs';
 import { suiYuanJu } from './sui-yuan-ju-layout.mjs';
 import { tbss } from './tbss-layout.mjs';
 import { watDhammasatis } from './wat-dhammasatis-layout.mjs';
@@ -209,6 +210,7 @@ export const builderOwners = [
   { module: 'lorong-36', build: 'buildLorong36', ids: of(lorong36) },
   { module: 'geylang-36-42', build: 'buildGeylang3642', ids: of(geylang3642) },
   { module: 'lorong-38-40', build: 'buildLorong3840', ids: of(lorong3840) },
+  { module: 'geylang-42-44', build: 'buildGeylang4244', ids: of(geylang4244) },
 ];
 
 /** Building id to the first entry that claims it, and every id claimed by more than one module. */

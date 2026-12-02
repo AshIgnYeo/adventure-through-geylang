@@ -518,9 +518,13 @@ Started: 10 October 2026.
     - **Recommendation:** the lanes are done as recommended.
 125. **Geylang Road beyond Lorongs 39 and 42 next?**
     - **Evidence:** the Geylang Road extract east of Lorong 35 holds the south side's two-storey shophouses from No. 672 to No. 694 east of Lorong 42, and on the north side east of the blue building an eight-storey pair (ways 454444277 and 454444278), a two-storey outline and a school on Lorong 39. The extracts stop at 103.8908 E, and Geylang Road runs on east to Paya Lebar Road, so further narrow extracts are needed. KartaView's May 2023 drives along Geylang Road continue east (sequence 8344809, frame 488, and sequence 8344889, frames 944 and 1418).
+    - **Status:** done on 2 December 2026 to No. 714 and Lorong 41, 25 outlines from a narrow extract and KartaView's drive of 16 May 2023; see [the Geylang Road, Lorong 42 to No. 714 and Lorong 41 brief](geylang-42-44-brief.md). The source has no Lorong 44 there; the terrace breaks after No. 714.
+    - **Recommendation:** done as far as the terrace's break.
+126. **Geylang Road from No. 716 and Lorong 41 east towards Paya Lebar next?**
+    - **Evidence:** the Geylang Road extract east of Lorong 42 holds the terrace from No. 716 to No. 736 on the south side and, on the north side east of Lorong 41, two outlines and Hock Kee House. Geylang Road runs on east to Paya Lebar Road, past Lorongs 43 and beyond, outside the extracts. KartaView's May 2023 drives along Geylang Road continue east (sequence 8344809, frame 479, and sequence 8344889, frame 1391).
     - **Status:** not started.
-    - **Recommendation:** yes, both sides from Lorongs 39 and 42 east to Lorong 44, from a narrow extract east of 103.8900 E.
-    - **Decision needed:** whether to keep going east.
+    - **Recommendation:** yes, both sides from No. 716 and Lorong 41 east to the next lane, from the existing extract and a narrow one further east.
+    - **Decision needed:** whether to keep going east, or to turn back to the lanes north of Geylang Road between Lorongs 37 and 41.
 
 ## Settled
 
